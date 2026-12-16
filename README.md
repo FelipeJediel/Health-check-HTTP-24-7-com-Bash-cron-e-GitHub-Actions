@@ -54,7 +54,7 @@ GitHub Actions (a cada 5 minutos)
 
 **Imagem da mensagem no Telegram:**
 
-<p align="center"><img src="img/alerta-telegram.png" alt="Alerta no Telegram" width="350"></p>
+<p align="center"><img src="img/alerta-telegram-v3.png" alt="Alerta no Telegram" width="350"></p>
 
 Formato da mensagem:
 
@@ -91,7 +91,7 @@ Monitor-Site-Bash/
 │   └── workflows/
 │       └── monitor.yml   # Agendamento na nuvem (GitHub Actions)
 ├── img/
-│   └── alerta-telegram.png
+│   └── alerta-telegram-v3.png
 ├── .env.example          # Modelo de configuração
 ├── .gitignore            # Arquivos que não vão para o GitHub
 ├── monitor.sh            # Script principal
