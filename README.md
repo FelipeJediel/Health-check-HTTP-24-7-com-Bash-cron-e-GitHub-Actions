@@ -52,6 +52,8 @@ GitHub Actions (a cada 5 minutos)
 
 ## 📲 Exemplo de alerta
 
+<p align="center"><img src="img/alerta-telegram.png" alt="Alerta no Telegram" width="350"></p>
+
 **Imagem da mensagem no Telegram:**
 
 <p align="center"><img src="img/alerta-telegram.png" alt="Alerta no Telegram" width="350"></p>
