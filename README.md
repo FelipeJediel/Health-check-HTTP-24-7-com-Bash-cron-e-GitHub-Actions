@@ -1,10 +1,30 @@
-# 🔎 MonitorSiteBash
+# 🔎 Monitor-Site-Bash
 
-Script em Bash que verifica a cada 5 minutos se um site está no ar e envia um alerta no Telegram quando ele cai e quando volta.
+**Monitoramento automático de site com alerta no Telegram, feito só com ferramentas nativas do Linux.**
 
-Criado para monitorar um site real de agendamento de um salão de beleza.
+## Sobre o projeto
 
-![Alerta no Telegram](img/alerta-telegram.png)
+O **Monitor-Site-Bash** é um sistema de monitoramento de disponibilidade de sites construído inteiramente com recursos nativos do Linux. Ele usa o **cron**, o agendador de tarefas do sistema, para executar um script em **Bash** a cada 5 minutos, de forma automática e sem nenhuma intervenção manual.
+
+A cada execução, o script acessa o site com o **curl** e analisa o código de resposta HTTP. Com base nesse código, ele identifica se o site está funcionando normalmente ou se apresentou algum problema, como falta de resposta, página não encontrada ou erro no servidor. Cada verificação é registrada em um arquivo de log com data e hora, o que gera um histórico completo da disponibilidade do site.
+
+Quando o site sai do ar, o sistema envia um alerta imediato no **Telegram**, informando o código do erro, o significado dele, a data e a hora da queda. Quando o site volta a funcionar, um novo aviso confirma a normalização. Para não enviar mensagens repetidas, o script guarda o último estado do site e só dispara um alerta quando a situação muda.
+
+O token do bot fica em um arquivo de configuração separado, fora do código e fora do repositório. Isso segue boas práticas de segurança no tratamento de credenciais.
+
+## Objetivo
+
+Garantir que um site de agendamento fique sempre disponível para os clientes. Se o site sair do ar, o responsável fica sabendo na hora, sem depender de alguém reclamar.
+
+O projeto foi criado para monitorar um site real de agendamento de um salão de beleza. Ele aplica na prática conceitos essenciais de **DevOps**: automação de tarefas, agendamento com cron, monitoramento de serviços, registro de logs, alertas e gestão segura de credenciais.
+
+## Resumo
+
+- ✅ **Site no ar:** registra no log e fica em silêncio.
+- 🚨 **Site caiu:** envia um alerta no Telegram com o código do erro, a data e a hora.
+- 🔁 **Site voltou:** envia outro aviso confirmando que normalizou.
+
+Tudo isso sem nenhum serviço pago: apenas Bash, cron, curl e a API gratuita de bots do Telegram.
 
 ## Como funciona
 
@@ -16,6 +36,10 @@ Criado para monitorar um site real de agendamento de um salão de beleza.
 O último estado fica salvo em um arquivo. Assim o alerta só é enviado quando algo muda, e não a cada execução.
 
 ## Exemplo de alerta
+
+**Imagem da mensagem no Telegram:**
+
+<p align="center"><img src="img/alerta-telegram.png" alt="Alerta no Telegram" width="350"></p>
 
 ```
 🚨 O site caiu!
@@ -44,7 +68,7 @@ Hora: 22:55:03
 ### 1. Clonar o projeto
 
 ```bash
-git clone https://github.com/FelipeJediel/MonitorSiteBash.git ~/monitor
+git clone https://github.com/FelipeJediel/Monitor-Site-Bash.git ~/monitor
 cd ~/monitor
 ```
 
