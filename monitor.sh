@@ -1,11 +1,17 @@
 #!/bin/bash
-# Confere se o site está no ar e avisa no Telegram quando cair ou voltar
+# Confere se o site está no ar e avisa no Telegram quando cair ou voltar.
+# Funciona no PC (com cron) e na nuvem (com GitHub Actions).
 
-source "$HOME/monitor/.env"
+DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# No PC, o token vem do arquivo .env. Na nuvem, vem dos Secrets do GitHub.
+if [ -f "$DIR/.env" ]; then
+  source "$DIR/.env"
+fi
 
 URL="https://agenda-salao-lar-beleza.web.app/"
-LOG="$HOME/monitor/monitor.log"
-ESTADO="$HOME/monitor/.ultimo_estado"
+LOG="$DIR/monitor.log"
+ESTADO="$DIR/.ultimo_estado"
 
 STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "$URL")
 DIA=$(date '+%d/%m/%Y')
@@ -26,15 +32,15 @@ avisar() {
 }
 
 if [ "$STATUS" = "200" ]; then
-  echo "$DIA $HORA - OK (código $STATUS)" >> "$LOG"
+  echo "$DIA $HORA - OK (código $STATUS)" | tee -a "$LOG"
   if [ "$ANTERIOR" = "FORA" ]; then
-    avisar "✅ O site voltou ao ar!
+    avisar "✅ O site da agenda voltou ao ar!
 Data: $DIA
 Hora: $HORA"
   fi
   echo "OK" > "$ESTADO"
 else
-  echo "$DIA $HORA - FORA DO AR (código $STATUS - $DESCRICAO)" >> "$LOG"
+  echo "$DIA $HORA - FORA DO AR (código $STATUS - $DESCRICAO)" | tee -a "$LOG"
   if [ "$ANTERIOR" != "FORA" ]; then
     avisar "🚨 O site caiu!
 Código: $STATUS - $DESCRICAO
