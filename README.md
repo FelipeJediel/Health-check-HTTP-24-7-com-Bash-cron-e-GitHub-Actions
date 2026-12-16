@@ -8,19 +8,24 @@
 
 ## 📌 Sobre o projeto
 
-O **Monitor-Site-Bash** é um sistema de monitoramento de disponibilidade de sites. Ele verifica a cada 5 minutos se um site está no ar e envia um alerta no Telegram quando o site cai e quando volta a funcionar.
+**Seu site caiu. Quanto tempo você leva pra descobrir?**
 
-O projeto roda na nuvem pelo **GitHub Actions**, 24 horas por dia, sem depender de nenhum computador ligado. Ele também pode rodar localmente em qualquer Linux usando o **cron**, o agendador de tarefas nativo do sistema.
+Pra um negócio que depende de agendamento online, cada minuto fora do ar é um cliente que desiste e vai pro concorrente. E quase sempre quem avisa é o próprio cliente, quando já é tarde.
 
-A cada execução, o script acessa o site com o **curl** e analisa o código de resposta HTTP. Com base nesse código, ele identifica se o site está funcionando ou se apresentou algum problema, como falta de resposta, página não encontrada ou erro no servidor.
+O **Monitor-Site-Bash** resolve isso. Ele vigia o seu site a cada 5 minutos, 24 horas por dia, e te avisa no Telegram no momento em que algo der errado. Quando o site voltar, você também fica sabendo.
 
-Para não enviar mensagens repetidas, o script guarda o último estado do site e só dispara um alerta quando a situação muda.
+Sem mensalidade, sem servidor pra manter e sem ferramenta complicada: só Bash, rodando de graça na nuvem do GitHub.
+
+**Você para de descobrir o problema pelo cliente e passa a resolver antes dele perceber.**
+
+Criado e em uso no monitoramento de um site real de agendamento de um salão de beleza.
 
 ## 🎯 Objetivo
 
-Garantir que um site de agendamento fique sempre disponível para os clientes. Se o site sair do ar, o responsável fica sabendo na hora, sem depender de alguém reclamar.
-
-O projeto foi criado para monitorar um site real de agendamento de um salão de beleza. Ele aplica na prática conceitos essenciais de **DevOps**: automação, agendamento de tarefas, monitoramento, alertas, CI/CD e gestão segura de credenciais.
+- Detectar quedas do site em até 5 minutos
+- Avisar o responsável na hora, sem depender de reclamação de cliente
+- Monitorar 24h por dia sem custo e sem servidor próprio
+- Aplicar na prática conceitos: automação, monitoramento, alertas e CI/CD
 
 ## ⚙️ Como funciona
 
