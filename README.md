@@ -44,7 +44,7 @@ Hora: 22:55:03
 ### 1. Clonar o projeto
 
 ```bash
-git clone https://github.com/GITHUB_USUARIO/MonitorSiteBash.git ~/monitor
+git clone https://github.com/FelipeJediel/MonitorSiteBash.git ~/monitor
 cd ~/monitor
 ```
 
