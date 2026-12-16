@@ -178,4 +178,4 @@ O token do bot **nunca fica no código**:
 
 ---
 
-Desenvolvido por **Felipe Gideão**.
+Desenvolvido por **Felipe Jediel**.
